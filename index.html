@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Momcozy BBM 业务 App 三年规划</title>
+  <style>
+    :root {
+      --bg: #f7f2ea;
+      --panel: rgba(255, 252, 247, 0.94);
+      --panel-strong: #fffaf3;
+      --ink: #2d241d;
+      --muted: #6f6257;
+      --accent: #d97f5f;
+      --accent-soft: #f3d4c7;
+      --line: rgba(85, 65, 52, 0.12);
+      --shadow: 0 24px 80px rgba(72, 50, 36, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(217,127,95,0.16), transparent 28%),
+        radial-gradient(circle at right 20%, rgba(244,208,170,0.3), transparent 24%),
+        linear-gradient(180deg, #fcf7f1 0%, var(--bg) 100%);
+    }
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 28px; backdrop-filter: blur(14px);
+      background: rgba(252, 247, 241, 0.72); border-bottom: 1px solid var(--line);
+    }
+    .brand { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .nav { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav a {
+      text-decoration: none; color: var(--ink); font-size: 13px; padding: 8px 12px;
+      border-radius: 999px; background: rgba(255,255,255,0.55); border: 1px solid var(--line);
+    }
+    .slides { padding-top: 84px; }
+    .slide {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 48px 24px;
+    }
+    .card {
+      width: min(1180px, 100%); background: var(--panel); border: 1px solid rgba(255,255,255,0.75);
+      box-shadow: var(--shadow); border-radius: 32px; padding: 56px; position: relative; overflow: hidden;
+    }
+    .eyebrow {
+      font-size: 14px; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 18px; font-weight: 700;
+    }
+    h1, h2 { margin: 0 0 18px; line-height: 1.15; font-weight: 800; }
+    h1 { font-size: clamp(40px, 6vw, 74px); max-width: 900px; }
+    h2 { font-size: clamp(38px, 4.8vw, 56px); }
+    .lead { font-size: clamp(18px, 1.9vw, 24px); line-height: 1.5; color: var(--muted); max-width: 900px; }
+    .summary-line {
+      margin-top: 18px; display: inline-flex; padding: 12px 16px; border-radius: 18px;
+      background: rgba(255,255,255,0.7); border: 1px solid var(--line); color: var(--ink);
+      font-weight: 700; line-height: 1.5; max-width: 900px;
+    }
+    .big-quote { font-size: clamp(24px, 3vw, 34px); line-height: 1.45; margin: 26px 0 0; max-width: 940px; font-weight: 800; }
+    .cover-card {
+      padding: 0; overflow: hidden;
+      background:
+        radial-gradient(circle at top left, rgba(255,214,189,0.9), transparent 30%),
+        radial-gradient(circle at 80% 18%, rgba(217,127,95,0.18), transparent 22%),
+        linear-gradient(135deg, #fff8f1 0%, #f7eee4 52%, #f3e4d7 100%);
+    }
+    .cover-shell { display: grid; grid-template-columns: 1.2fr 0.8fr; min-height: calc(100vh - 180px); }
+    .cover-main { padding: 64px 56px; display: flex; flex-direction: column; justify-content: space-between; }
+    .cover-kicker {
+      display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px;
+      background: rgba(255,255,255,0.72); border: 1px solid rgba(85, 65, 52, 0.1);
+      color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      width: fit-content;
+    }
+    .cover-title { margin: 24px 0 18px; font-size: clamp(42px, 6vw, 78px); line-height: 1.06; font-weight: 800; letter-spacing: -0.03em; max-width: 820px; }
+    .cover-subtitle { font-size: clamp(19px, 2vw, 28px); color: var(--muted); line-height: 1.7; max-width: 760px; }
+    .cover-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 34px; max-width: 920px; }
+    .cover-stat { padding: 18px 18px 16px; border-radius: 22px; background: rgba(255,255,255,0.72); border: 1px solid rgba(85,65,52,0.1); }
+    .cover-stat .label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .cover-stat .value { font-size: 24px; line-height: 1.35; font-weight: 700; color: var(--ink); }
+    .cover-footer { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .cover-chip { padding: 10px 14px; border-radius: 999px; background: rgba(255,255,255,0.7); border: 1px solid rgba(85,65,52,0.08); color: #714939; font-size: 14px; font-weight: 700; }
+    .cover-side { padding: 32px; background: linear-gradient(180deg, rgba(255,255,255,0.48), rgba(255,255,255,0.18)); border-left: 1px solid rgba(85,65,52,0.08); display: flex; align-items: center; justify-content: center; }
+    .cover-stack { width: 100%; max-width: 360px; display: grid; gap: 14px; }
+    .cover-panel { padding: 20px; border-radius: 24px; background: rgba(255,250,244,0.78); border: 1px solid rgba(85,65,52,0.08); box-shadow: 0 16px 44px rgba(72,50,36,0.08); }
+    .cover-panel .mini { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+    .cover-panel h3 { margin: 0 0 10px; font-size: 24px; line-height: 1.3; }
+    .cover-panel p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+    .cover-panel.emphasis { background: linear-gradient(180deg, rgba(217,127,95,0.14), rgba(255,250,244,0.9)); }
+    .section-grid, .reason-list, .vision-list, .strategy-list {
+      margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+    }
+    .section-block { margin-top: 28px; }
+    .section-block h3 { margin: 0 0 14px; font-size: 28px; }
+    .reason-item, .vision-item, .strategy-item {
+      padding: 20px 22px; border-radius: 24px; background: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(255,248,243,0.94));
+      border: 1px solid var(--line);
+    }
+    .reason-item { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; }
+    .reason-item .index {
+      width: 56px; height: 56px; border-radius: 18px; display: flex; align-items: center; justify-content: center;
+      background: var(--accent-soft); color: #7b4635; font-size: 22px; font-weight: 800;
+    }
+    .reason-item h3, .vision-item h3, .strategy-item h4 { margin: 0 0 8px; font-size: 21px; }
+    .reason-item p, .vision-item p, .strategy-item p { margin: 0; color: var(--muted); line-height: 1.65; font-size: 15px; }
+    .keyword-list { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .keyword-pill { padding: 8px 12px; border-radius: 999px; background: var(--accent-soft); color: #7b4635; font-size: 13px; font-weight: 700; }
+    .detail-card {
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+    .detail-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(72, 50, 36, 0.08);
+      border-color: rgba(217,127,95,0.26);
+    }
+    .detail-card:focus-visible {
+      outline: 2px solid rgba(217,127,95,0.5);
+      outline-offset: 3px;
+    }
+    .timeline { margin-top: 28px; display: grid; gap: 16px; }
+    .timeline-item { display: grid; grid-template-columns: 140px 1fr; gap: 18px; align-items: start; padding: 20px 22px; border-radius: 24px; background: var(--panel-strong); border: 1px solid var(--line); }
+    .timeline-item .phase { color: var(--accent); font-weight: 800; font-size: 22px; }
+    .timeline-item .content h3 { margin: 0 0 10px; font-size: 22px; }
+    .timeline-item .content p { margin: 0 0 8px; color: var(--muted); line-height: 1.6; font-size: 15px; }
+    .metrics-strip { margin-top: 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .metric-pill { padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,0.85); border: 1px solid var(--line); font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+    .metric-pill span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; font-weight: 600; }
+    dialog.detail-modal { width: min(860px, calc(100vw - 32px)); border: none; border-radius: 28px; padding: 0; background: transparent; box-shadow: 0 30px 90px rgba(32,22,15,0.28); }
+    dialog.detail-modal::backdrop { background: rgba(43,29,20,0.42); backdrop-filter: blur(6px); }
+    .detail-shell { background: linear-gradient(180deg, rgba(255,252,247,0.98), rgba(249,242,234,0.98)); border: 1px solid rgba(255,255,255,0.8); border-radius: 28px; padding: 28px 28px 24px; max-height: min(86vh,980px); overflow: auto; }
+    .detail-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 16px; }
+    .detail-head h3 { margin: 0; font-size: 30px; line-height: 1.2; }
+    .detail-close { appearance: none; border: none; background: rgba(45,36,29,0.08); color: var(--ink); width: 36px; height: 36px; border-radius: 50%; font-size: 20px; cursor: pointer; }
+    .detail-content h4 { margin: 18px 0 8px; font-size: 20px; }
+    .detail-content p, .detail-content li { color: var(--muted); line-height: 1.75; font-size: 15px; }
+    .detail-content ul { margin-top: 8px; padding-left: 20px; }
+    .detail-template { display: none; }
+    @media (max-width: 900px) {
+      .card { padding: 32px 24px; border-radius: 24px; }
+      .cover-shell, .section-grid, .reason-list, .vision-list, .strategy-list, .metrics-strip, .cover-summary { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; }
+      .topbar { padding: 14px 16px; align-items: flex-start; gap: 10px; flex-direction: column; }
+      .slides { padding-top: 118px; }
+      .cover-main, .cover-side { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Baby Monitor App / Business Review</div>
+    <nav class="nav">
+      <a href="#cover">封面</a>
+      <a href="#why">App 价值</a>
+      <a href="#position">定位</a>
+      <a href="#roadmap">路线图</a>
+      <a href="#phase1">第一阶段</a>
+      <a href="#phase2">第二阶段</a>
+      <a href="#phase3">第三阶段</a>
+      <a href="#value">商业价值</a>
+    </nav>
+  </header>
+
+  <main class="slides">
+    <section class="slide" id="cover">
+      <div class="card cover-card">
+        <div class="cover-shell">
+          <div class="cover-main">
+            <div>
+              <div class="cover-kicker">Momcozy Baby Monitor App Strategy Review</div>
+              <div class="cover-title">Momcozy BBM 业务 App 三年规划</div>
+              <div class="cover-subtitle">把 Baby Monitor 从硬件配套 App，升级为 Momcozy 的婴幼儿看护平台入口。</div>
+              <div class="cover-summary">
+                <div class="cover-stat"><div class="label">为什么值得做</div><div class="value">摆脱硬件价格战，建立长期服务收入</div></div>
+                <div class="cover-stat"><div class="label">三年路径</div><div class="value">体验 → 数据 → AI生态</div></div>
+                <div class="cover-stat"><div class="label">最终得到什么</div><div class="value">LTV、订阅收入与生态护城河</div></div>
+              </div>
+            </div>
+            <div class="cover-footer">
+              <div class="cover-chip">零摩擦体验</div>
+              <div class="cover-chip">高阶 AI 预警</div>
+              <div class="cover-chip">喂养-睡眠协同</div>
+              <div class="cover-chip">成长内容沉淀</div>
+            </div>
+          </div>
+          <div class="cover-side">
+            <div class="cover-stack">
+              <div class="cover-panel emphasis"><div class="mini">Vision</div><h3>不是再做一个摄像头 App</h3><p>而是把摄像头、智慧屏和手机 App 变成 Momcozy 的婴幼儿看护平台。</p></div>
+              <div class="cover-panel"><div class="mini">Positioning</div><h3>婴幼儿看护平台入口</h3><p>承接安全看护、育儿指导、权限治理和持续商业化能力。</p></div>
+              <div class="cover-panel"><div class="mini">使用方式</div><p>首页看核心内容；点开卡片可查看完整详细说明。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="why">
+      <div class="card">
+        <div class="eyebrow">App Value</div>
+        <h2>App 的价值</h2>
+        <p class="lead">这不是一个“摄像头遥控器”，而是 Momcozy 把硬件入口变成长期服务关系的关键平台。</p>
+        <div class="summary-line">这一页只抓四件事：远程刚需、订阅价值、生态协同、权限信任。</div>
+        <div class="reason-list">
+          <div class="reason-item detail-card" tabindex="0" data-detail="why-remote"><div class="index">01</div><div><h3>远程看护刚需</h3><p>把看护从“家里能看”延伸到“随时能看”。</p></div></div>
+          <div class="reason-item detail-card" tabindex="0" data-detail="why-subscription"><div class="index">02</div><div><h3>订阅和 LTV</h3><p>把一次性硬件交易升级成持续服务收入。</p></div></div>
+          <div class="reason-item detail-card" tabindex="0" data-detail="why-ecosystem"><div class="index">03</div><div><h3>生态协同</h3><p>把喂养和睡眠放进同一套数据体系。</p></div></div>
+          <div class="reason-item detail-card" tabindex="0" data-detail="why-privacy"><div class="index">04</div><div><h3>权限与隐私</h3><p>访客限权、记录可查、权限透明。</p></div></div>
+        </div>
+        <p class="big-quote">对 Momcozy 来说，App 不是配件，而是把硬件生意升级为平台生意的关键入口。</p>
+      </div>
+    </section>
+
+    <section class="slide" id="position">
+      <div class="card">
+        <div class="eyebrow">Positioning</div>
+        <h2>App 的目标形态</h2>
+        <p class="lead">目标不是功能更多，而是把看护、理解、建议和权限治理做成一套长期可依赖的产品体验。</p>
+        <div class="summary-line">一句话概括：看得见、看得懂、帮得上、管得住。</div>
+        <div class="vision-list">
+          <div class="vision-item detail-card" tabindex="0" data-detail="position-see"><h3>看得见</h3><p>任何场景下都能稳定看到宝宝状态。</p><div class="keyword-list"><span class="keyword-pill">双模推流</span><span class="keyword-pill">秒开直播</span></div></div>
+          <div class="vision-item detail-card" tabindex="0" data-detail="position-understand"><h3>看得懂</h3><p>不仅看到动静，还能知道发生了什么。</p><div class="keyword-list"><span class="keyword-pill">真哭声识别</span><span class="keyword-pill">高危姿态提醒</span></div></div>
+          <div class="vision-item detail-card" tabindex="0" data-detail="position-help"><h3>帮得上</h3><p>不只记录数据，而是给出下一步建议。</p><div class="keyword-list"><span class="keyword-pill">喂养-睡眠协同</span><span class="keyword-pill">NextNap</span></div></div>
+          <div class="vision-item detail-card" tabindex="0" data-detail="position-govern"><h3>管得住</h3><p>把权限、隐私和敏感记录管理清楚。</p><div class="keyword-list"><span class="keyword-pill">访客限权</span><span class="keyword-pill">敏感权限分级</span></div></div>
+        </div>
+        <p class="big-quote">这款 App 的定位不是功能更全的监控工具，而是更能被长期依赖的看护平台。</p>
+      </div>
+    </section>
+
+    <section class="slide" id="roadmap">
+      <div class="card">
+        <div class="eyebrow">Roadmap</div>
+        <h2>分阶段路线图</h2>
+        <p class="lead">这条路线图不是把所有内容平均拆成三段，而是按照真实产品节奏推进：先做出来，再做深入，最后做高级化和平台化。</p>
+        <div class="timeline">
+          <div class="timeline-item detail-card" tabindex="0" data-detail="roadmap-p1"><div class="phase">Phase 1</div><div class="content"><h3>体验、安全与检测能力落地期</h3><p><strong>阶段定位：</strong>把第一批关键能力真正做出来。</p><p><strong>核心目标：</strong>统一 UI、看护体验、安全权限、检测能力、第一批自动化。</p><p><strong>一句话解释：</strong>先把用户每天都会用到的能力做顺。</p></div></div>
+          <div class="timeline-item detail-card" tabindex="0" data-detail="roadmap-p2"><div class="phase">Phase 2</div><div class="content"><h3>数据洞察与科学育儿升级期</h3><p><strong>阶段定位：</strong>把数据和联动能力做深。</p><p><strong>核心目标：</strong>喂养-睡眠协同、NextNap、成长内容、自动化进阶。</p><p><strong>一句话解释：</strong>把第一阶段已落地内容继续做深。</p></div></div>
+          <div class="timeline-item detail-card" tabindex="0" data-detail="roadmap-p3"><div class="phase">Phase 3</div><div class="content"><h3>AI 高级能力与生态拓展期</h3><p><strong>阶段定位：</strong>把平台边界做广。</p><p><strong>核心目标：</strong>AI 高级能力、生态外联动、统一生态入口。</p><p><strong>一句话解释：</strong>在已有检测和数据之上做高级化和平台化。</p></div></div>
+        </div>
+        <p class="big-quote">这三年不是把同一件事重复讲三遍，而是先把产品做出来，再把核心能力做深，最后把 AI 和生态能力做大。</p>
+      </div>
+    </section>
+
+    <section class="slide" id="phase1">
+      <div class="card">
+        <div class="eyebrow">Phase 1 Detail</div>
+        <h2>第一阶段功能拆解：体验、安全与检测能力落地</h2>
+        <p class="lead">主页面只看关键词；详细内容放在弹窗里承接。</p>
+        <div class="summary-line">先把统一体验、核心看护、安全权限、检测能力和自动化做完整。</div>
+        <div class="section-grid">
+          <div class="strategy-item detail-card" tabindex="0" data-detail="p1-ui"><h4>统一 UI 与体验</h4><p>三套来源统一成一套 Momcozy 体验。</p><div class="keyword-list"><span class="keyword-pill">涂鸦 SDK</span><span class="keyword-pill">觅睿 SDK</span><span class="keyword-pill">自研方案</span><span class="keyword-pill">去公版感</span><span class="keyword-pill">一致体验</span></div></div>
+          <div class="strategy-item detail-card" tabindex="0" data-detail="p1-stability"><h4>安全与稳定</h4><p>先把能不能稳定看到、会不会掉线这件事做顺。</p><div class="keyword-list"><span class="keyword-pill">双模推流</span><span class="keyword-pill">秒开直播</span><span class="keyword-pill">高危告警</span><span class="keyword-pill">回放能力</span></div></div>
+          <div class="strategy-item detail-card" tabindex="0" data-detail="p1-trust"><h4>权限与信任</h4><p>让用户知道当前是否安全，也知道自己能控制什么。</p><div class="keyword-list"><span class="keyword-pill">在线/离线状态</span><span class="keyword-pill">权限分级</span><span class="keyword-pill">敏感记录可查</span><span class="keyword-pill">GDPR 导向</span></div></div>
+          <div class="strategy-item detail-card" tabindex="0" data-detail="p1-detect"><h4>检测能力</h4><p>第一阶段把关键检测能力直接落地。</p><div class="keyword-list"><span class="keyword-pill">哭声翻译</span><span class="keyword-pill">虚拟围栏</span><span class="keyword-pill">宝宝翻身</span><span class="keyword-pill">趴睡检测</span></div></div>
+          <div class="strategy-item detail-card" tabindex="0" data-detail="p1-auto"><h4>自动化</h4><p>先把一个最直观的自动化闭环做顺。</p><div class="keyword-list"><span class="keyword-pill">哭了播音乐</span><span class="keyword-pill">白噪音</span><span class="keyword-pill">录音安抚</span></div></div>
+          <div class="strategy-item detail-card" tabindex="0" data-detail="p1-data"><h4>数据与共享</h4><p>先把后续做深所需的数据入口和基础共享留出来。</p><div class="keyword-list"><span class="keyword-pill">事件摘要</span><span class="keyword-pill">日报</span><span class="keyword-pill">必要共享</span></div></div>
+        </div>
+        <div class="section-block"><h3>阶段成功标准</h3><div class="metrics-strip"><div class="metric-pill">直播首帧时间<span>能不能秒开</span></div><div class="metric-pill">高危告警送达率<span>能不能及时到达</span></div><div class="metric-pill">误报率<span>能不能明显下降</span></div><div class="metric-pill">体验一致性<span>不同设备是否统一</span></div></div></div>
+        <p class="big-quote">第一阶段先把统一体验、看护能力、权限信任和检测能力做完整，建立真正可被用户信任的产品体验。</p>
+      </div>
+    </section>
+
+    <section class="slide" id="phase2">
+      <div class="card">
+        <div class="eyebrow">Phase 2 Detail</div>
+        <h2>第二阶段功能拆解：数据洞察、生态联动与科学育儿</h2>
+        <p class="lead">第二阶段就是把第一阶段已经落地的内容继续做深，把差异化能力真正拉开。</p>
+        <div class="summary-line">这一阶段只看四组内容：数据、自动化进阶、成长内容、实验验证。</div>
+        <div class="section-grid">
+          <div class="strategy-item detail-card" tabindex="0" data-detail="p2-data"><h4>数据能力主线</h4><p>把记录升级成洞察和建议。</p><div class="keyword-list"><span class="keyword-pill">喂养-睡眠协同</span><span class="keyword-pill">睡眠报告</span><span class="keyword-pill">NextNap</span></div></div>
+          <div class="strategy-item detail-card" tabindex="0" data-detail="p2-auto"><h4>自动化进阶</h4><p>把单点自动化升级成场景联动。</p><div class="keyword-list"><span class="keyword-pill">夜灯联动</span><span class="keyword-pill">温控联动</span><span class="keyword-pill">Momcozy 设备联动</span><span class="keyword-pill">数据驱动规则</span></div></div>
+          <div class="strategy-item detail-card" tabindex="0" data-detail="p2-content"><h4>成长内容资产</h4><p>把高光内容做成留存和分享抓手。</p><div class="keyword-list"><span class="keyword-pill">时光墙</span><span class="keyword-pill">自动 Vlog</span><span class="keyword-pill">高光抓拍</span><span class="keyword-pill">分享传播</span></div></div>
+          <div class="strategy-item detail-card" tabindex="0" data-detail="p2-experiment"><h4>实验性打通</h4><p>保留少量实验，但不抢主线。</p><div class="keyword-list"><span class="keyword-pill">无感记录</span><span class="keyword-pill">WHO 生长曲线</span><span class="keyword-pill">小规模验证</span></div></div>
+        </div>
+        <div class="section-block"><h3>阶段成功标准</h3><div class="metrics-strip"><div class="metric-pill">喂养数据同步率<span>能不能稳定打通</span></div><div class="metric-pill">睡眠报告打开率<span>用户是否开始形成习惯</span></div><div class="metric-pill">NextNap 使用率<span>建议是否被采纳</span></div><div class="metric-pill">订阅转化率<span>差异化是否成立</span></div></div></div>
+        <p class="big-quote">第二阶段的重点不是再铺新概念，而是把第一阶段已经落地的内容继续做深，把数据能力、自动化和成长内容真正做成产品主线。</p>
+      </div>
+    </section>
+
+    <section class="slide" id="phase3">
+      <div class="card">
+        <div class="eyebrow">Phase 3 Detail</div>
+        <h2>第三阶段演进方向：AI 高级能力与生态拓展</h2>
+        <p class="lead">第三阶段不是重新做检测，而是在第一阶段检测完成、第二阶段数据做深之后，把 AI 和生态能力拉到更高层。</p>
+        <div class="summary-line">你现场可以直接讲一句：第一阶段完成检测，第三阶段完成高级 AI 体系。</div>
+        <div class="section-grid">
+          <div class="strategy-item detail-card" tabindex="0" data-detail="p3-ai"><h4>AI 高级能力</h4><p>把已有检测、历史数据和建议能力整合成统一 AI 体验。</p><div class="keyword-list"><span class="keyword-pill">多检测统一解释</span><span class="keyword-pill">AI 助手</span><span class="keyword-pill">个性化分析建议</span><span class="keyword-pill">统一 AI 体验</span></div></div>
+          <div class="strategy-item detail-card" tabindex="0" data-detail="p3-auto"><h4>自动化生态拓展</h4><p>把第二阶段联动继续拓展到生态外，并引入更复杂规则。</p><div class="keyword-list"><span class="keyword-pill">生态内设备联动</span><span class="keyword-pill">生态外设备联动</span><span class="keyword-pill">AI 复杂规则</span></div></div>
+          <div class="strategy-item detail-card" tabindex="0" data-detail="p3-platform"><h4>平台化延伸</h4><p>让产品从单一 App 走向更广的入口体验。</p><div class="keyword-list"><span class="keyword-pill">统一生态入口</span><span class="keyword-pill">更广跨设备体验</span></div></div>
+        </div>
+        <div class="section-block"><h3>阶段成功标准</h3><div class="metrics-strip"><div class="metric-pill">AI 助手使用率<span>是否形成日常入口</span></div><div class="metric-pill">高级 AI 功能使用率<span>是否被用户接受</span></div><div class="metric-pill">IoT 设备绑定率<span>生态是否开始成型</span></div><div class="metric-pill">自动化命中率<span>规则是否真正生效</span></div></div></div>
+        <p class="big-quote">第三阶段的重点不是重复已有检测，而是把这些已经完成的 AI 能力整合成更高级、更完整的平台能力。</p>
+      </div>
+    </section>
+
+    <section class="slide" id="value">
+      <div class="card">
+        <div class="eyebrow">Business Value</div>
+        <h2>这件事对业务的商业价值</h2>
+        <p class="lead">商业价值不复杂，核心就是四件事：订阅、交叉销售、硬件溢价、留存获客。</p>
+        <div class="summary-line">对应到三阶段：第一阶段建立信任，第二阶段拉开差异化，第三阶段放大 AI 和生态复利。</div>
+        <div class="strategy-list">
+          <div class="strategy-item detail-card" tabindex="0" data-detail="value-subscription"><h4>订阅收入</h4><p>睡眠报告、NextNap、历史回放、成长内容。</p></div>
+          <div class="strategy-item detail-card" tabindex="0" data-detail="value-cross"><h4>交叉销售</h4><p>摄像头与吸奶器、温奶器等设备数据打通。</p></div>
+          <div class="strategy-item detail-card" tabindex="0" data-detail="value-premium"><h4>硬件溢价</h4><p>高可信感知能力提升高端机型支付意愿。</p></div>
+          <div class="strategy-item detail-card" tabindex="0" data-detail="value-retention"><h4>留存与低成本获客</h4><p>精准告警降低流失，成长内容提升分享。</p></div>
+        </div>
+        <p class="big-quote">商业价值的核心，不是把内容平均拆进三个阶段，而是第一阶段建立信任，第二阶段拉开差异化，第三阶段放大 AI 和生态复利，最终形成订阅、溢价、交叉销售和留存的正循环。</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="detail-modal" id="detailModal">
+    <div class="detail-shell">
+      <div class="detail-head">
+        <h3 id="detailTitle">详细说明</h3>
+        <button class="detail-close" id="detailClose" aria-label="关闭">×</button>
+      </div>
+      <div class="detail-content" id="detailContent"></div>
+    </div>
+  </dialog>
+
+  <div class="detail-template" id="detailTemplates">
+    <section id="why-remote"><h3>远程看护刚需</h3><h4>为什么 App 不是可选项</h4><p>纯本地连接的监视器只能解决“家里能看”的问题，却无法覆盖父母上班、通勤、外出等真实场景。对 Baby Monitor 来说，远程可看不是锦上添花，而是核心使用场景必须被完整覆盖。</p><h4>深层痛点</h4><ul><li>父母最怕能力在场景切换时中断，从卧室到公司、从白天到深夜都需要持续看护。</li><li>用户并不满足于“打开 App 以后能看”，而是要在锁屏、回消息、刷邮件时也能持续听到和看到。</li><li>凌晨场景下，一旦黑屏、转圈或连不上，就会放大焦虑并引发对断网、误报、失联的联想。</li></ul><h4>App 要承接的关键能力</h4><ul><li>云端远程实时查看，补齐“离家之后就失去看护”的断层。</li><li>系统级画中画与后台音频监听，让看护融入日常手机使用，而不是被迫停留在单一页面。</li><li>本地到远程的无缝切换，让家里和外出的体验不是两套系统。</li></ul><h4>业务意义</h4><p>这类能力决定产品是不是“真正可用的看护系统”，也是后续订阅、留存和高频打开的前提。</p></section>
+    <section id="why-subscription"><h3>订阅和 LTV</h3><h4>为什么它决定商业模式</h4><p>纯硬件生意天然容易进入参数同质化和价格战。App 的价值，在于把高频使用、高复访和可持续付费的能力沉淀下来，让品牌和用户之间形成长期关系，而不是一次交易后就结束。</p><h4>可以承接的持续付费内容</h4><ul><li>睡眠报告、历史回放、成长内容沉淀等高复访能力。</li><li>NextNap、AI 分析建议、统一事件解释等建议型能力。</li><li>高级识别、高级洞察和后续 AI 助手等增值能力。</li></ul><h4>业务意义</h4><p>App 决定产品能不能从“卖一个摄像头”升级成“持续提供服务”。它直接关系到 ARR、LTV 和整体盈利模型是否成立。</p></section>
+    <section id="why-ecosystem"><h3>生态协同</h3><h4>为什么这是 Momcozy 的独特机会</h4><p>纯监控品牌只能围绕画面、睡眠和体征做文章，但 Momcozy 同时拥有吸奶器、温奶器等母婴设备。真正的差异化，不是设备数量更多，而是把喂养与睡眠放进同一套数据体系。</p><h4>关键价值</h4><ul><li>将喂养时间、摄入量、睡眠分期、夜醒频次放进统一时间轴。</li><li>把“记录多个设备”升级成“解释宝宝为什么会这样”。</li><li>从单点监控工具走向更完整的育儿支持能力。</li></ul><h4>战略意义</h4><p>这会形成纯摄像头品牌很难复制的差异化，也会自然带动 Momcozy 其他硬件的交叉销售和生态复购。</p></section>
+    <section id="why-privacy"><h3>权限与隐私</h3><h4>为什么这是高端用户的门槛项</h4><p>用户不只在意功能是否好用，更在意自己能不能控制、能不能追溯、能不能确认当前状态安全。真正的信任感来自透明和可控，而不是口头宣称“我们很安全”。</p><h4>用户最关心的点</h4><ul><li>当前是在线还是离线，风险边界是否清楚。</li><li>谁能看、谁能操作、谁改过设置，是否全部可追踪。</li><li>访客和敏感权限是否可分级管理，是否能随时收回。</li><li>整体设计是否符合 GDPR 等隐私合规方向。</li></ul><h4>产品价值</h4><p>这一层会直接影响信任、留存和高端用户接受度，也是把“安全”从技术能力转成产品感知的重要部分。</p></section>
+
+    <section id="position-see"><h3>看得见</h3><h4>定义</h4><p>不是简单把画面显示出来，而是在任何场景下都能快速、稳定、低焦虑地看到宝宝状态。</p><h4>代表能力</h4><ul><li>双模推流，保证在家和离家是连续体验。</li><li>秒开直播与音频先行，减少等待焦虑。</li><li>低摩擦查看，让夜间场景下也能快速判断状态。</li></ul></section>
+    <section id="position-understand"><h3>看得懂</h3><h4>定义</h4><p>传统监控只告诉用户“有声音/有动作”，更高价值的 App 要告诉用户“发生了什么、是否严重、要不要介入”。</p><h4>代表能力</h4><ul><li>哭声翻译和异常事件识别。</li><li>宝宝翻身、趴睡、围栏越界等关键检测。</li><li>告警附带视频切片和统一事件解释，帮助用户快速判断。</li></ul></section>
+    <section id="position-help"><h3>帮得上</h3><h4>定义</h4><p>不是把数据堆给用户，而是减少判断负担，给出下一步建议。这一层决定产品能不能从“看护工具”走向“育儿支持”。</p><h4>代表能力</h4><ul><li>喂养-睡眠协同分析，把因果关系直接讲明白。</li><li>睡眠报告与 NextNap，帮助家长更早做判断。</li><li>后续 AI 助手，用历史数据给出更具体的建议。</li></ul></section>
+    <section id="position-govern"><h3>管得住</h3><h4>定义</h4><p>不是做复杂的协作叙事，而是把真正敏感的权限、隐私和访问边界管理清楚，让用户感觉可靠、可控、可追溯。</p><h4>代表能力</h4><ul><li>访客限权和敏感权限分级。</li><li>访问记录、敏感操作记录、状态透明。</li><li>清楚的隐私边界和合规导向产品设计。</li></ul></section>
+
+    <section id="roadmap-p1"><h3>Phase 1 详细说明</h3><h4>阶段定位</h4><p>先把用户每天都会用到、而且最容易放大焦虑的能力真正做出来。第一阶段的关键词不是讲未来，而是把体验、安全、检测和信任一次性拉到可用水平。</p><h4>这一阶段重点</h4><ul><li>统一 UI，消除 SDK 来源差异，让产品先看起来像同一套体验。</li><li>把直播、告警、回放这些高频能力做顺，减少“打不开”“不敢信”的问题。</li><li>把哭声翻译、虚拟围栏、翻身、趴睡这些检测能力直接落地。</li><li>做第一批自动化和基础数据摘要，为后续做深打底。</li></ul></section>
+    <section id="roadmap-p2"><h3>Phase 2 详细说明</h3><h4>阶段定位</h4><p>在第一阶段能力已经落地后，把真正能拉开差距的数据能力和联动能力做深。第二阶段要验证的是：Momcozy 的独特价值是否成立，用户愿不愿意为这些能力持续复访和付费。</p><h4>这一阶段重点</h4><ul><li>喂养-睡眠协同、睡眠报告、NextNap 形成数据主线。</li><li>自动化从单点动作走向跨设备联动和数据驱动规则。</li><li>成长内容开始形成留存和分享价值。</li><li>少量实验性打通继续验证，但不抢主线。</li></ul></section>
+    <section id="roadmap-p3"><h3>Phase 3 详细说明</h3><h4>阶段定位</h4><p>第三阶段不是回头再讲单点检测，而是在已有检测、历史数据和联动能力之上，形成统一的 AI 高级能力，并把产品边界延伸到更广的生态入口。</p><h4>这一阶段重点</h4><ul><li>把已有检测能力整合成统一 AI 解释和建议体系。</li><li>把自动化从生态内设备联动扩展到生态外设备联动。</li><li>把 App 从单一入口拉向更广的平台体验。</li></ul></section>
+
+    <section id="p1-ui"><h3>第一阶段：统一 UI 与体验</h3><h4>问题背景</h4><p>当前存在涂鸦 SDK、觅睿 SDK 和后续自研方案三套来源，页面结构、交互逻辑和视觉语言并不统一，用户容易感知到“这不是一套产品”，也会明显感觉到公版感和体验参差。</p><h4>这一阶段要完成什么</h4><ul><li>统一页面结构、信息层级和关键操作路径。</li><li>统一视觉语言、组件样式和交互反馈。</li><li>把直播、回放、告警、设置等高频页面体验拉齐。</li><li>让不同来源设备在用户眼里是同一套 Momcozy 产品。</li></ul><h4>价值</h4><p>这件事不是设计修饰，而是品牌体验的底层工程。用户不需要知道底层接的是谁，只需要感知“这套产品稳定、统一、好用”。</p></section>
+    <section id="p1-stability"><h3>第一阶段：安全与稳定</h3><h4>问题背景</h4><p>夜间场景下，用户最怕的不是功能少，而是打不开、转圈、断线、告警不可信。只要这层做不好，后面所有高级能力都会失去意义。</p><h4>这一阶段要完成什么</h4><ul><li>双模推流，让在家和离家都是连续体验。</li><li>秒开直播和更顺的查看路径，减少等待焦虑。</li><li>高危告警、视频切片和回放闭环，帮助用户快速判断风险。</li><li>把“能不能看到”和“看到以后能不能判断”同时做顺。</li></ul></section>
+    <section id="p1-trust"><h3>第一阶段：权限与信任</h3><h4>问题背景</h4><p>用户并不是只关心“安不安全”，而是关心自己知不知道当前状态、能不能控制权限、能不能追溯敏感操作。真正的信任感来自透明化和可控性。</p><h4>这一阶段要完成什么</h4><ul><li>在线/离线状态清楚展示，让用户明确知道当前风险边界。</li><li>敏感权限分级管理，让不同角色拥有不同访问和操作范围。</li><li>敏感记录可查，让访问和关键操作都可追溯。</li><li>整体设计遵循 GDPR 导向，把安全策略从底层能力传达到 UI 层。</li></ul></section>
+    <section id="p1-detect"><h3>第一阶段：检测能力</h3><h4>这一阶段直接落地的能力</h4><ul><li>哭声翻译：不只是识别有哭声，而是尽量判断哭声类型和重要程度。</li><li>虚拟围栏：支持划定关键区域并识别越界行为。</li><li>宝宝翻身检测：及时提醒姿态变化。</li><li>趴睡检测：识别高风险姿态并及时触发告警。</li></ul><h4>为什么放在第一阶段</h4><p>这些不是远期才讨论的“高级内容”，而是第一阶段就必须完成的关键检测。第三阶段讲的是在这些单点检测之上，形成统一的 AI 解释和建议体系。</p></section>
+    <section id="p1-auto"><h3>第一阶段：自动化</h3><h4>策略</h4><p>先做最直观、最容易理解、最容易建立用户信任的自动化闭环，而不是一开始就上复杂规则。</p><h4>这一阶段做什么</h4><ul><li>宝宝哭了自动播放音乐。</li><li>白噪音自动触发。</li><li>录音安抚等低门槛闭环。</li></ul><h4>目标</h4><p>先让用户形成“自动化真能帮我省一步”的认知，再为第二阶段的复杂联动做准备。</p></section>
+    <section id="p1-data"><h3>第一阶段：数据与共享</h3><h4>定位</h4><p>第一阶段不追求复杂的数据分析，但必须为第二阶段的数据主线留出入口。否则后面想做深时，前期数据会不完整。</p><h4>这一阶段保留什么</h4><ul><li>事件摘要，让用户对每天关键事件有基础复盘。</li><li>基础日报，为后续报告体系打底。</li><li>必要共享，满足最基础的使用场景，但不把重点放在复杂协作叙事上。</li></ul></section>
+
+    <section id="p2-data"><h3>第二阶段：数据能力主线</h3><h4>核心方向</h4><p>第二阶段的主线，是把第一阶段积累下来的事件和行为数据，升级成真正能帮助家长判断的洞察能力。这一层是 Momcozy 和纯监控品牌拉开距离的关键位置。</p><h4>重点能力</h4><ul><li>喂养-睡眠协同：把喂养时间、摄入量和夜间睡眠表现放进同一时间轴，直接看到关联关系。</li><li>睡眠报告：不只是告诉用户昨晚睡了多久，而是给出可理解的结构化总结。</li><li>NextNap：把记录变成建议，帮助家长抓住下一次小睡窗口。</li></ul><h4>价值</h4><p>这部分决定 App 能不能从“记录工具”升级成“建议工具”，也是后续订阅转化的核心抓手。</p></section>
+    <section id="p2-auto"><h3>第二阶段：自动化进阶</h3><h4>核心方向</h4><p>第二阶段不再满足于单点动作，而是把自动化和数据、设备联动起来，让自动化从“有一个动作”升级成“有一个场景”。</p><h4>重点能力</h4><ul><li>夜灯联动、温控联动等基础环境动作。</li><li>Momcozy 生态内设备联动，让看护和其他设备形成更完整的闭环。</li><li>数据驱动规则，让自动化不再只是固定触发，而是与宝宝状态相关。</li></ul></section>
+    <section id="p2-content"><h3>第二阶段：成长内容资产</h3><h4>为什么放在第二阶段</h4><p>成长内容不是可有可无的包装，它会影响复访、留存和分享传播。等第一阶段的看护能力稳定后，第二阶段就应该尽快把这部分价值做起来。</p><h4>重点能力</h4><ul><li>时光墙：把宝宝的重要时刻形成可回看的内容集合。</li><li>自动 Vlog：降低用户手动整理内容的成本。</li><li>高光抓拍：把瞬时价值变成长期可回访的内容。</li><li>分享传播：让内容具备自然扩散能力。</li></ul><h4>业务价值</h4><p>这部分会直接影响复访频率、内容留存和自然传播，也能支撑云端存储和订阅服务。</p></section>
+    <section id="p2-experiment"><h3>第二阶段：实验性打通</h3><h4>定位</h4><p>可以保留少量探索，但不应抢占主路线资源。它们更适合作为验证性项目存在，用来判断后续是否值得进一步投入。</p><h4>可保留方向</h4><ul><li>无感记录：验证是否能降低用户输入成本。</li><li>WHO 生长曲线：验证是否值得继续延展到更广育儿记录场景。</li><li>小规模验证：只在局部测试，不上升为阶段主线。</li></ul></section>
+
+    <section id="p3-ai"><h3>第三阶段：AI 高级能力</h3><h4>前提</h4><p>第一阶段已经完成哭声翻译、虚拟围栏、宝宝翻身、趴睡检测这些关键检测能力。第三阶段不是重新做这些检测，而是把这些单点检测、第二阶段的数据能力和历史记录整合成统一 AI 体系。</p><h4>这一阶段要形成什么</h4><ul><li>多检测统一解释：把单点检测结果整合成一个更完整的事件判断。</li><li>AI 助手：基于历史数据、检测结果和行为记录做问答与解释。</li><li>个性化分析建议：不只告诉用户发生了什么，还告诉用户下一步可以做什么。</li><li>统一 AI 体验：让检测、报告、建议和问答不是分散功能，而是同一套能力。</li></ul><h4>价值</h4><p>这一层会把产品从“能检测的工具”拉向“能理解和建议的系统”。</p></section>
+    <section id="p3-auto"><h3>第三阶段：自动化生态拓展</h3><h4>核心方向</h4><p>把第二阶段的联动能力继续外扩，不只联动 Momcozy 生态内设备，也开始连接生态外设备，并加入更复杂的 AI 规则。</p><h4>重点能力</h4><ul><li>生态内设备联动继续加深。</li><li>生态外设备联动，把自动化边界从单品牌扩展出去。</li><li>AI 复杂规则，让自动化从“固定逻辑”升级成“条件化逻辑”。</li></ul></section>
+    <section id="p3-platform"><h3>第三阶段：平台化延伸</h3><h4>核心方向</h4><p>当看护、数据、AI 和联动能力已经比较完整后，产品就不再只是一个单一 App 页面，而会逐步走向更广的入口和更广的跨设备体验。</p><h4>重点能力</h4><ul><li>统一生态入口，让用户在更广的场景里进入同一套能力。</li><li>更广跨设备体验，让产品形态从单点工具走向平台化。</li></ul></section>
+
+    <section id="value-subscription"><h3>商业价值：订阅收入</h3><h4>价值来源</h4><p>App 可以承接睡眠报告、NextNap、历史回放、成长内容、后续 AI 建议等持续服务能力，把原本一次性的硬件收入延长成可持续的服务收入。</p><h4>业务结果</h4><p>让产品从单次交易走向持续性收入来源，也为高级功能分层付费提供空间。</p></section>
+    <section id="value-cross"><h3>商业价值：交叉销售</h3><h4>价值来源</h4><p>当摄像头与吸奶器、温奶器等设备数据打通后，App 会成为统一入口，不只是承载内容，也承载多设备之间的价值联动。</p><h4>业务结果</h4><p>带动更多 Momcozy 设备绑定、购买和复购，形成生态型差异化优势。</p></section>
+    <section id="value-premium"><h3>商业价值：硬件溢价</h3><h4>价值来源</h4><p>高可信感知、关键检测、统一 AI 解释等能力，会显著提升高端机型的支付意愿，让用户感知到更强的安心感和更高的价值密度。</p><h4>业务结果</h4><p>帮助产品摆脱单纯比参数、比价格的竞争方式，支撑更高的客单价和利润空间。</p></section>
+    <section id="value-retention"><h3>商业价值：留存与低成本获客</h3><h4>价值来源</h4><p>精准告警降低误报带来的流失，成长内容提升复访和分享，整体体验提升则减少“买了但不用”的情况。</p><h4>业务结果</h4><p>一方面降低流失和退货，另一方面提升自然传播和低成本获客能力。对应三阶段来看，第一阶段建立信任和留存底座，第二阶段承接订阅转化和差异化，第三阶段放大生态复购和平台 LTV。</p></section>
+  </div>
+
+  <script>
+    const modal = document.getElementById('detailModal');
+    const detailTitle = document.getElementById('detailTitle');
+    const detailContent = document.getElementById('detailContent');
+    const detailClose = document.getElementById('detailClose');
+
+    document.querySelectorAll('.detail-card[data-detail]').forEach((btn) => {
+      const openDetail = () => {
+        const id = btn.getAttribute('data-detail');
+        const template = document.getElementById(id);
+        if (!template) return;
+        detailTitle.textContent = template.querySelector('h3')?.textContent || '详细说明';
+        detailContent.innerHTML = template.innerHTML.replace(/^<h3[^>]*>.*?<\/h3>/, '');
+        modal.showModal();
+      };
+      btn.addEventListener('click', openDetail);
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openDetail();
+        }
+      });
+    });
+
+    detailClose.addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (e) => {
+      const rect = modal.getBoundingClientRect();
+      const inside = rect.top <= e.clientY && e.clientY <= rect.bottom && rect.left <= e.clientX && e.clientX <= rect.right;
+      if (!inside) modal.close();
+    });
+  </script>
+</body>
+</html>
